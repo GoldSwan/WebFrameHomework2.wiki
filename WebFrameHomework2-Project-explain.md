@@ -19,7 +19,7 @@
 ## <수강 신청 하기>
 
   수강 신청 하기 페이지는 컨트롤러에서 @RequestMapping("/createcourse") 할 때 course 모델을 createcourse로 전송해줍니다. 그 후
-createcourse.jsp에서 submit을 통해 입력한 값을 course 모델을 통해 전송하면 컨트롤러가 @RequestMapping("/docreate")할 때 Course클래스에서 validation 어노테이션이 설정된 변수들에게 에러가 발생하면 에러 메세지를 출력해주고 다시 createcourse.jsp로 리턴, 에러가 발생하지 않으면 DB내에 입력정보를 저장하고 coursecreated.jsp로 리턴하게 구현했습니다.
+createcourse.jsp에서 submit을 통해 입력한 값을 course 모델을 통해 전송하면 컨트롤러가 @RequestMapping("/docreate")할 때 Course클래스에서 hibernate-validator 어노테이션이 설정된 변수들에게 에러가 발생하면 에러 메세지를 출력해주고 다시 createcourse.jsp로 리턴, 에러가 발생하지 않으면 DB내에 입력정보를 저장하고 coursecreated.jsp로 리턴하게 구현했습니다.
 
 ## <수강 신청 조회>
 
@@ -27,4 +27,4 @@ createcourse.jsp에서 submit을 통해 입력한 값을 course 모델을 통해
 
 ## <추가 설명>
 
-  jsp 페이지와 css는 동영상에서 만든 helloSpringMVC 프로젝트를 참고,응용하여 만들었습니다.
+  jsp 페이지와 css는 동영상에서 만든 helloSpringMVC 프로젝트를 참고,응용하여 만들었습니다. 웹페이지에서 전송한 값을 DB에 전송할 때 한글이 깨지는 경우가 생겨서 encodingFilter를 통해 인코딩후 올바른 한글값이 저장될 수 있도록 구현했습니다.
